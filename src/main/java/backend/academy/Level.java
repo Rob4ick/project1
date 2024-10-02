@@ -1,6 +1,6 @@
 package backend.academy;
 
-public enum Level implements SelectableEnum{
+public enum Level implements SelectableEnum {
     EASY(4),
     HARD(3),
     INSANE(2);

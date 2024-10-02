@@ -1,6 +1,6 @@
 package backend.academy;
 
-public enum Category implements SelectableEnum{
+public enum Category implements SelectableEnum {
     ANIMALS,
     FOOD,
     MUSIC;
