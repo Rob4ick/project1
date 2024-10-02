@@ -56,9 +56,10 @@ public class Hangman {
     }
 
     public void start() {
+
         console.println("Welcome!");
-        this.category = ask.input(Category.class, console);
-        this.level = ask.input(Level.class, console);
+        this.category = Category.valueOf(ask.input(Category.FOOD, console));
+        this.level = Level.valueOf(ask.input(Level.EASY, console));
         try {
             this.word = wordsHandler.randomWord(category);
         } catch (IllegalArgumentException e) {

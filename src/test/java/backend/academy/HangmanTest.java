@@ -31,10 +31,10 @@ public class HangmanTest {
 
     @Test
     void testGameStartAndWin() {
-        when(ask.input(Category.class, console)).thenReturn(Category.animals);
-        when(ask.input(Level.class, console)).thenReturn(Level.easy);
-        Word word = new Word("dog", Category.animals, "A common pet");
-        when(wordsHandler.randomWord(Category.animals)).thenReturn(word);
+        when(ask.input(Category.FOOD, console)).thenReturn("ANIMALS");
+        when(ask.input(Level.EASY, console)).thenReturn("EASY");
+        Word word = new Word("dog", Category.ANIMALS, "A common pet");
+        when(wordsHandler.randomWord(Category.ANIMALS)).thenReturn(word);
 
         when(ask.inputLetter(console))
             .thenReturn('d')
@@ -50,10 +50,10 @@ public class HangmanTest {
 
     @Test
     void testGameStartAndLose() {
-        when(ask.input(Category.class, console)).thenReturn(Category.food);
-        when(ask.input(Level.class, console)).thenReturn(Level.easy);
-        Word word = new Word("pie", Category.food, "A baked dish");
-        when(wordsHandler.randomWord(Category.food)).thenReturn(word);
+        when(ask.input(Category.FOOD, console)).thenReturn("FOOD");
+        when(ask.input(Level.EASY, console)).thenReturn("EASY");
+        Word word = new Word("pie", Category.FOOD, "A baked dish");
+        when(wordsHandler.randomWord(Category.FOOD)).thenReturn(word);
 
         when(ask.inputLetter(console))
             .thenReturn('x')
@@ -69,10 +69,10 @@ public class HangmanTest {
 
     @Test
     void testGameWithMixedGuesses() {
-        when(ask.input(Category.class, console)).thenReturn(Category.music);
-        when(ask.input(Level.class, console)).thenReturn(Level.easy);
-        Word word = new Word("piano", Category.music, "A large instrument with keys");
-        when(wordsHandler.randomWord(Category.music)).thenReturn(word);
+        when(ask.input(Category.FOOD, console)).thenReturn("MUSIC");
+        when(ask.input(Level.EASY, console)).thenReturn("EASY");
+        Word word = new Word("piano", Category.MUSIC, "A large instrument with keys");
+        when(wordsHandler.randomWord(Category.MUSIC)).thenReturn(word);
 
         when(ask.inputLetter(console))
             .thenReturn('p')
@@ -92,7 +92,7 @@ public class HangmanTest {
 
     @Test
     void testCorrectLetterUpdate() {
-        Word word = new Word("cat", Category.animals, "A common pet");
+        Word word = new Word("cat", Category.ANIMALS, "A common pet");
         StringBuilder userWord = new StringBuilder("___");
         hangman = new Hangman(console, wordsHandler, ask);
         hangman.word(word);
@@ -104,7 +104,7 @@ public class HangmanTest {
 
     @Test
     void testIncorrectLetterUpdate() {
-        Word word = new Word("cat", Category.animals, "A common pet");
+        Word word = new Word("cat", Category.ANIMALS, "A common pet");
         StringBuilder userWord = new StringBuilder("___");
         hangman = new Hangman(console, wordsHandler, ask);
 

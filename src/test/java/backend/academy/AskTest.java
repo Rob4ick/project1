@@ -51,9 +51,9 @@ public class AskTest {
     @Test
     public void testValidEnumInput() {
         when(console.readStr()).thenReturn("food");
-        Category result = ask.input(Category.class, console);
-        assertEquals(Category.food, result);
-        verify(console).print(contains("Select a category[animals, food, music]: "));
+        Category result = Category.valueOf(ask.input(Category.FOOD, console));
+        assertEquals(Category.FOOD, result);
+        verify(console).print(contains("Select a category[ANIMALS, FOOD, MUSIC]: "));
         verify(console, never()).printError(anyString());
     }
 
@@ -61,9 +61,9 @@ public class AskTest {
     public void testInvalidEnumInput() {
         when(console.readStr()).thenReturn("cars");
         when(randomSpy.nextInt(3)).thenReturn(2);
-        Category result = ask.input(Category.class, console);
-        assertEquals(Category.music, result);
-        verify(console).printError("Invalid category");
-        verify(console).print(contains("Your category is music"));
+        Category result = Category.valueOf(ask.input(Category.FOOD, console));
+        assertEquals(Category.MUSIC, result);
+        verify(console).printError("Invalid Category");
+        verify(console).print(contains("Your category is MUSIC"));
     }
 }

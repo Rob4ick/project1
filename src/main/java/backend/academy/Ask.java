@@ -23,23 +23,24 @@ import lombok.Setter;
         return line.charAt(0);
     }
 
-    public <T extends Enum<T>> T input(Class<T> tClass, Console console) {
-        T[] enums = tClass.getEnumConstants();
+    public String input(SelectableEnum selectableEnum, Console console) {
+        SelectableEnum[] enums = selectableEnum.getValues();
         console.print("Select a "
-            + tClass.getSimpleName().toLowerCase()
+            + selectableEnum.getName().toLowerCase()
             + Arrays.toString(enums) + ": ");
         String line = console.readStr();
 
         try {
-            return Enum.valueOf(tClass, line);
+            return selectableEnum.value(line);
         } catch (IllegalArgumentException e) {
-            T obj = enums[random.nextInt(enums.length)];
+            SelectableEnum obj = enums[random.nextInt(enums.length)];
             console.printError("Invalid "
-                + tClass.getSimpleName().toLowerCase());
-            console.print(tClass.getSimpleName()
+                + selectableEnum.getName());
+            console.print(selectableEnum.getName()
                 + " is randomly selected. Your "
-                + tClass.getSimpleName().toLowerCase() + " is " + obj + "\n");
-            return obj;
+                + selectableEnum.getName().toLowerCase()
+                + " is " + obj + "\n");
+            return obj.toString();
         }
     }
 }

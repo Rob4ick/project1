@@ -23,8 +23,8 @@ public class WordsHandlerTest {
     @Test
     void testRandomWordFromAnimalCategory() {
         when(randomMock.nextInt(anyInt())).thenReturn(2);
-        Word result = wordsHandler.randomWord(Category.animals);
-        assertEquals(Category.animals, result.category());
+        Word result = wordsHandler.randomWord(Category.ANIMALS);
+        assertEquals(Category.ANIMALS, result.category());
         assertEquals("elephant", result.word());
         verify(randomMock).nextInt(5);
     }
@@ -32,8 +32,8 @@ public class WordsHandlerTest {
     @Test
     void testRandomWordFromFoodCategory() {
         when(randomMock.nextInt(anyInt())).thenReturn(1);
-        Word result = wordsHandler.randomWord(Category.food);
-        assertEquals(Category.food, result.category());
+        Word result = wordsHandler.randomWord(Category.FOOD);
+        assertEquals(Category.FOOD, result.category());
         assertEquals("burger", result.word());
         verify(randomMock).nextInt(4);
     }
