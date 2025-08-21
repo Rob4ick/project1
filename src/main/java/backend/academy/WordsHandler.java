@@ -4,11 +4,12 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import lombok.Getter;
 import lombok.Setter;
 
 public class WordsHandler {
     private final HashMap<Category, List<Word>> dictionary = new HashMap<>();
-    @Setter private SecureRandom random = new SecureRandom();
+    @Getter @Setter private SecureRandom random = new SecureRandom();
 
     public WordsHandler() {
 
@@ -22,8 +23,7 @@ public class WordsHandler {
             + " sea creature known for its playful behavior"));
         dictionary.get(Category.ANIMALS).add(new Word("elephant", Category.ANIMALS, "The largest land"
             + " mammal with a trunk"));
-        dictionary.get(Category.ANIMALS).add(new Word("kangaroo", Category.ANIMALS, "An Australian animal"
-            + " that hops and has a pouch"));
+        dictionary.get(Category.ANIMALS).add(new Word("kangaroo", Category.ANIMALS, "An Australian animal that hops and has a pouch"));
         dictionary.get(Category.ANIMALS).add(new Word("tiger", Category.ANIMALS, "A big cat with orange fur"
             + " and black stripes"));
         dictionary.get(Category.FOOD).add(new Word("apple", Category.FOOD, "A popular round fruit"));

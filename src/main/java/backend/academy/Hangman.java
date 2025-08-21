@@ -1,6 +1,7 @@
 package backend.academy;
 
 import lombok.Setter;
+import java.util.Random;
 
 @Setter
 public class Hangman {
@@ -62,6 +63,7 @@ public class Hangman {
         this.level = Level.valueOf(ask.input(Level.EASY, console));
         try {
             this.word = wordsHandler.randomWord(category);
+            Random random = wordsHandler.random();
         } catch (IllegalArgumentException e) {
             console.printError("There are no words of this category in the dictionary.");
             return;
